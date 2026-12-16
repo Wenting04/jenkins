@@ -1,0 +1,31 @@
+pipeline{
+    agent any
+    environment{
+        APP_NAME="mi_aplicacion"
+        ENV="desarrollo"
+        IP="10.67.65.65"
+    }
+    stages{
+        stage('Despliegue'){
+            steps{
+                /*Podemos descargar cosas del git hasta ejecutar scripts 
+                Es como si abriesemos una terminal */
+                script{
+                    // Si APP_NAME es esa, entonces que imprima por pantalla la IP 
+                    if (env.APP_NAME == "mi_aplicacion"){ // Para acceder a variables de entorno (environment), se accede con env.
+                        echo "Desplegando"
+                    } else {
+                        echo "Error"
+                    }
+                }
+            }
+        }
+        stage("Crear un archivo"){
+            steps{
+                script{
+                    writeFile file: "archivo.txt", text: "Hola mundo"
+                }
+            }
+        }
+    }
+}
